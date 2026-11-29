@@ -1,0 +1,15 @@
+---
+description: go-ftp 库修改约定（明文 FTP only，流式/续传/列举）
+globs:
+  - "go-ftp/**/*"
+---
+
+# go-ftp
+
+事实源 [CLAUDE.md](../../CLAUDE.md)；通用规范 [docs/GO_LIBS.md](../../../docs/GO_LIBS.md)。
+
+- 入口 `NewClient(cfg) (Client, error)`；`ListEach`/`WalkEach`、流式上传下载、REST/SIZE 断点续传。
+- 边界：明文 FTP only（无 FTPS），勿假装支持 TLS。
+- 约束：Config 注入、无 viper/env/Fatal/单例、ctx 贯穿、流式不整读内存、密码禁入日志。
+- 续传/列举语义变更 → CHANGELOG + major + 提醒打 tag。
+- 测试用 ftp mock + leak_test。
