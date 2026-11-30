@@ -17,4 +17,7 @@ var (
 
 	// ErrResumeNotSeekable means stream resume requires io.Seeker on the reader or writer.
 	ErrResumeNotSeekable = errors.New("ftp: resume requires io.Seeker")
+
+	// ErrInvalidRemotePath is returned when a remote path contains ".." segments.
+	ErrInvalidRemotePath = errors.New("ftp: invalid remote path")
 )

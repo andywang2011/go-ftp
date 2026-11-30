@@ -7,10 +7,14 @@ import (
 )
 
 // Config holds FTP connection settings. Credentials must be set by the caller (no anonymous default).
+//
+// TLS / FTPS: this client speaks cleartext FTP only. Production deployments must
+// terminate FTPS (explicit AUTH TLS or implicit TLS on port 990) at a proxy/stunnel,
+// or tunnel via VPN. Implicit TLS dial support is not implemented in this package.
 type Config struct {
 	// Host is the server hostname or IP (required).
 	Host string
-	// Port is the control port (default 21). FTPS/TLS is not implemented.
+	// Port is the control port (default 21). Cleartext FTP only; see package Config godoc for FTPS.
 	Port int
 	// User is the login name (required).
 	User string

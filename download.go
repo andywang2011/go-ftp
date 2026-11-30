@@ -22,6 +22,9 @@ func (c *ftpClient) Download(ctx context.Context, remotePath, localPath string, 
 	if c == nil || c.conn == nil {
 		return ErrNotConnected
 	}
+	if err := validateRemotePath(remotePath); err != nil {
+		return err
+	}
 	if err := os.MkdirAll(filepath.Dir(localPath), 0o755); err != nil {
 		return err
 	}
@@ -68,6 +71,9 @@ func (c *ftpClient) Download(ctx context.Context, remotePath, localPath string, 
 func (c *ftpClient) DownloadWriter(ctx context.Context, remotePath string, w io.Writer, opts ...TransferOption) error {
 	if c == nil || c.conn == nil {
 		return ErrNotConnected
+	}
+	if err := validateRemotePath(remotePath); err != nil {
+		return err
 	}
 	to := applyTransferOpts(opts, c.transferBuf)
 	plan, err := c.planDownloadResumeStream(ctx, remotePath, to, w)

@@ -1,7 +1,18 @@
 # Changelog
 
 
-## [{ver}] - 2026-11-29
+## [Unreleased]
+
+## [0.2.2] - 2026-11-30
+
+
+### Security
+
+- Upload/download reject remote paths containing `..` (`ErrInvalidRemotePath`).
+- Documented that the client is cleartext FTP only; production must use FTPS termination / VPN (implicit TLS not implemented).
+
+
+## [0.2.1] - 2026-11-29
 
 ### Added
 

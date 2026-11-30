@@ -21,6 +21,9 @@ func (c *ftpClient) Upload(ctx context.Context, localPath, remotePath string, op
 	if c == nil || c.conn == nil {
 		return ErrNotConnected
 	}
+	if err := validateRemotePath(remotePath); err != nil {
+		return err
+	}
 	f, err := os.Open(localPath)
 	if err != nil {
 		return fmt.Errorf("ftp open local: %w", err)
@@ -36,6 +39,9 @@ func (c *ftpClient) UploadReader(ctx context.Context, r io.Reader, remotePath st
 func (c *ftpClient) uploadAt(ctx context.Context, r io.Reader, remotePath, localPath string, opts ...TransferOption) error {
 	if c == nil || c.conn == nil {
 		return ErrNotConnected
+	}
+	if err := validateRemotePath(remotePath); err != nil {
+		return err
 	}
 	to := applyTransferOpts(opts, c.transferBuf)
 	plan, err := c.planUploadResume(ctx, remotePath, localPath, to, r)
